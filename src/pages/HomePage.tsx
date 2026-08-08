@@ -5,6 +5,7 @@ import {
   getWeekById,
   isDayComplete,
 } from '../data/curriculum'
+import { IconMascot, IconSpark } from '../components/Icons'
 import { useProgress } from '../store/ProgressContext'
 import { SKILL_LABELS } from '../types/curriculum'
 
@@ -25,6 +26,7 @@ export function HomePage() {
   if (!week) {
     return (
       <div className="empty">
+        <IconMascot className="hero-mascot" />
         <p>No week selected.</p>
         <Link to="/library" className="btn btn-primary">
           Open Library
@@ -37,12 +39,21 @@ export function HomePage() {
     <div className="stack">
       <section className="hero-card">
         <div className="row between">
-          <span className="chip">Week {week.weekNumber}</span>
-          <span className="small">{streak} Day Streak</span>
+          <span className="chip coral">Week {week.weekNumber}</span>
+          <span className="chip sky row" style={{ gap: '0.25rem' }}>
+            <IconSpark className="chip-ico" />
+            {streak} Day Streak
+          </span>
         </div>
-        <h1 className="h1" style={{ marginTop: '0.75rem' }}>
-          {week.title}
-        </h1>
+        <div
+          className="row between"
+          style={{ marginTop: '0.65rem', alignItems: 'flex-start' }}
+        >
+          <h1 className="h1" style={{ margin: 0, flex: 1 }}>
+            {week.title}
+          </h1>
+          <IconMascot className="hero-mascot" />
+        </div>
         <p>{week.summary}</p>
         <div className="progress-bar" aria-hidden>
           <span style={{ width: `${pct}%` }} />

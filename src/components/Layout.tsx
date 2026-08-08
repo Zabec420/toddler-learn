@@ -1,12 +1,21 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import {
+  IconHome,
+  IconLibrary,
+  IconMascot,
+  IconProgress,
+  IconProjects,
+  IconSettings,
+  IconWeek,
+} from './Icons'
 import { useProgress } from '../store/ProgressContext'
 
 const links = [
-  { to: '/', label: 'Home', ico: 'H', end: true },
-  { to: '/week', label: 'Week', ico: 'W' },
-  { to: '/projects', label: 'Projects', ico: 'P' },
-  { to: '/progress', label: 'Progress', ico: 'R' },
-  { to: '/library', label: 'Library', ico: 'L' },
+  { to: '/', label: 'Home', Icon: IconHome, end: true },
+  { to: '/week', label: 'Week', Icon: IconWeek },
+  { to: '/projects', label: 'Projects', Icon: IconProjects },
+  { to: '/progress', label: 'Progress', Icon: IconProgress },
+  { to: '/library', label: 'Library', Icon: IconLibrary },
 ]
 
 export function Layout() {
@@ -17,10 +26,14 @@ export function Layout() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <strong>Toddler Learn</strong>
-          <span>Daily class for {name}</span>
+          <IconMascot className="brand-mark" />
+          <div className="brand-text">
+            <strong>Toddler Learn</strong>
+            <span>Play & learn with {name}</span>
+          </div>
         </div>
-        <NavLink to="/settings" className="chip teal">
+        <NavLink to="/settings" className="settings-chip">
+          <IconSettings />
           Settings
         </NavLink>
       </header>
@@ -38,7 +51,7 @@ export function Layout() {
             }
           >
             <span className="ico" aria-hidden>
-              {link.ico}
+              <link.Icon />
             </span>
             {link.label}
           </NavLink>

@@ -10,8 +10,31 @@ import { useProgress } from '../store/ProgressContext'
 import {
   BLOCK_KIND_LABELS,
   SKILL_LABELS,
+  type BlockKind,
   type DayBlock,
 } from '../types/curriculum'
+import {
+  IconFocus,
+  IconMicro,
+  IconPlay,
+  IconRoutine,
+} from '../components/Icons'
+
+function BlockKindIcon({ kind }: { kind: BlockKind }) {
+  const Icon =
+    kind === 'focus'
+      ? IconFocus
+      : kind === 'play'
+        ? IconPlay
+        : kind === 'routine'
+          ? IconRoutine
+          : IconMicro
+  return (
+    <span className={`list-link-icon ${kind}`} aria-hidden>
+      <Icon />
+    </span>
+  )
+}
 
 function BlockPlayer({ block, dayId }: { block: DayBlock; dayId: string }) {
   const navigate = useNavigate()
@@ -252,7 +275,8 @@ export function ActivityPage() {
               to={`/activity/${day.id}/${block.id}`}
               className={`list-link${done ? ' done' : ''}`}
             >
-              <div>
+              <BlockKindIcon kind={block.kind} />
+              <div className="list-link-body">
                 <div className="meta">{block.when}</div>
                 <div>
                   <strong>{block.title}</strong>
@@ -261,7 +285,7 @@ export function ActivityPage() {
                   {BLOCK_KIND_LABELS[block.kind]} · ~{block.durationMin} min
                 </div>
               </div>
-              <span className={`chip${done ? ' ok' : ''}`}>
+              <span className={`chip${done ? ' ok' : ' coral'}`}>
                 {done ? 'Done' : 'Start'}
               </span>
             </Link>

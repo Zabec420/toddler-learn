@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { getFirstWeekForTrack } from '../data/curriculum'
+import { IconMascot } from '../components/Icons'
 import { useProgress } from '../store/ProgressContext'
 import { TRACKS, type TrackId } from '../types/curriculum'
 
@@ -20,13 +21,16 @@ export function OnboardingPage() {
     <div className="app-shell" style={{ paddingBottom: '1.5rem' }}>
       <main className="page stack" style={{ paddingTop: '1.5rem' }}>
         <section className="hero-card">
-          <div className="chip">Welcome</div>
-          <h1 className="h1" style={{ marginTop: '0.75rem' }}>
-            Toddler Early Learning Companion
+          <div className="row between">
+            <span className="chip coral">Welcome</span>
+            <IconMascot className="hero-mascot" />
+          </div>
+          <h1 className="h1" style={{ marginTop: '0.5rem' }}>
+            Toddler Learn
           </h1>
           <p>
-            Short daily classes you do together: gestures, imitation,
-            requesting, then words. Built for phone or tablet.
+            Playful daily classes you do together: gestures, imitation,
+            requesting, then words. Made for phone or tablet.
           </p>
         </section>
 
@@ -65,9 +69,9 @@ export function OnboardingPage() {
         </form>
 
         <div className="banner">
-          Sessions are about 5-12 minutes. Celebrate every tiny try. This is
-          practice at home, not a replacement for pediatric or early
-          intervention guidance.
+          Sessions are about an hour across the day in short bursts. Celebrate
+          every tiny try. This is practice at home, not a replacement for
+          pediatric or early intervention guidance.
         </div>
       </main>
     </div>

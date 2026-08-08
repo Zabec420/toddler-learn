@@ -13,8 +13,8 @@ export default defineConfig({
         short_name: 'Toddler Learn',
         description:
           'Daily parent-guided routines for early communication, gestures, and words.',
-        theme_color: '#1a5f5a',
-        background_color: '#f7f4ef',
+        theme_color: '#ff7a59',
+        background_color: '#fff6e8',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
