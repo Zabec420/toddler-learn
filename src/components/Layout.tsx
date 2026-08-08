@@ -2,11 +2,11 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useProgress } from '../store/ProgressContext'
 
 const links = [
-  { to: '/', label: 'Home', ico: '⌂', end: true },
-  { to: '/week', label: 'Week', ico: '☰' },
-  { to: '/projects', label: 'Projects', ico: '✦' },
-  { to: '/progress', label: 'Progress', ico: '◎' },
-  { to: '/library', label: 'Library', ico: '▤' },
+  { to: '/', label: 'Home', ico: 'H', end: true },
+  { to: '/week', label: 'Week', ico: 'W' },
+  { to: '/projects', label: 'Projects', ico: 'P' },
+  { to: '/progress', label: 'Progress', ico: 'R' },
+  { to: '/library', label: 'Library', ico: 'L' },
 ]
 
 export function Layout() {

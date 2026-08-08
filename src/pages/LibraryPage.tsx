@@ -35,10 +35,7 @@ export function LibraryPage() {
 
       {meta && (
         <div className="banner">
-          <strong>{meta.title}</strong> — {meta.description}
-          {weeks.length <= 2 && track !== 'foundations' && track !== 'early-words' && (
-            <> Starter weeks included; more content can expand later.</>
-          )}
+          <strong>{meta.title}</strong>: {meta.description}
         </div>
       )}
 

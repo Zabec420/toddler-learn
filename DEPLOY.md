@@ -1,4 +1,4 @@
-# Toddler Learn — Cloudflare deploy
+# Toddler Learn  -  Cloudflare deploy
 
 This project is set up for Cloudflare’s **Workers + Git** flow (build, then `npx wrangler deploy`).
 

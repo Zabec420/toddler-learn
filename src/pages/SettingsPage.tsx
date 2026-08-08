@@ -63,7 +63,7 @@ export function SettingsPage() {
           >
             {TRACKS.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.title} — {t.ageLabel}
+                {t.title} ({t.ageLabel})
               </option>
             ))}
           </select>
@@ -118,7 +118,7 @@ export function SettingsPage() {
       <section className="banner">
         This app supports home practice. It is not medical advice. If speech or
         gestures are delayed, talk with your pediatrician or early intervention
-        team — they can evaluate hearing and communication and guide next steps.
+        team. They can evaluate hearing and communication and guide next steps.
       </section>
     </div>
   )

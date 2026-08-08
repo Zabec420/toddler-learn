@@ -25,7 +25,7 @@ export function OnboardingPage() {
             Toddler Early Learning Companion
           </h1>
           <p>
-            Short daily classes you do together — gestures, imitation,
+            Short daily classes you do together: gestures, imitation,
             requesting, then words. Built for phone or tablet.
           </p>
         </section>
@@ -49,7 +49,7 @@ export function OnboardingPage() {
             >
               {TRACKS.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.title} — {t.ageLabel}
+                  {t.title} ({t.ageLabel})
                 </option>
               ))}
             </select>
@@ -65,8 +65,8 @@ export function OnboardingPage() {
         </form>
 
         <div className="banner">
-          Sessions are about 5–12 minutes. Celebrate every tiny try. This is
-          practice at home — not a replacement for pediatric or early
+          Sessions are about 5-12 minutes. Celebrate every tiny try. This is
+          practice at home, not a replacement for pediatric or early
           intervention guidance.
         </div>
       </main>

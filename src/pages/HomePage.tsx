@@ -105,7 +105,7 @@ export function HomePage() {
 
       <div className="banner">
         Keep sessions short and joyful. Celebrate every look, reach, clap, or
-        sound — approximations count.
+        sound. Approximations count.
       </div>
     </div>
   )

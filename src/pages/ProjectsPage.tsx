@@ -15,7 +15,7 @@ export function ProjectsPage() {
       <div>
         <h1 className="h1">Projects</h1>
         <p className="muted" style={{ marginTop: 0 }}>
-          Interactive experiments for {week.title}. Still learning — just more
+          Interactive experiments for {week.title}. Still learning, just more
           playful.
         </p>
       </div>

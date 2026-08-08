@@ -13,7 +13,7 @@ export function DisclaimerModal() {
           not a medical device or diagnosis tool.
         </p>
         <p style={{ margin: 0 }}>
-          If your child is not using words or gestures by around 18–24 months,
+          If your child is not using words or gestures by around 18-24 months,
           please talk with your pediatrician about hearing and early
           intervention. Home practice works best alongside professional support.
         </p>
