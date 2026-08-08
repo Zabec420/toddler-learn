@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { allWeeks } from '../data/curriculum'
+import { allWeeks, isDayComplete } from '../data/curriculum'
 import { useProgress } from '../store/ProgressContext'
 import { SKILL_LABELS, type Skill } from '../types/curriculum'
 
@@ -11,9 +11,12 @@ export function ProgressPage() {
   const skillCounts = new Map<Skill, number>()
   for (const week of allWeeks) {
     for (const day of week.days) {
-      if (!isDone(day.id)) continue
-      for (const skill of day.skills) {
-        skillCounts.set(skill, (skillCounts.get(skill) ?? 0) + 1)
+      const items = day.blocks?.length ? day.blocks : [{ id: day.id, skills: day.skills }]
+      for (const item of items) {
+        if (!isDone(item.id)) continue
+        for (const skill of item.skills) {
+          skillCounts.set(skill, (skillCounts.get(skill) ?? 0) + 1)
+        }
       }
     }
     for (const project of week.projects) {
@@ -27,6 +30,11 @@ export function ProgressPage() {
   const topSkills = [...skillCounts.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
+
+  const daysComplete = allWeeks.reduce(
+    (n, w) => n + w.days.filter((d) => isDayComplete(d, isDone)).length,
+    0,
+  )
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -45,13 +53,18 @@ export function ProgressPage() {
 
       <div className="grid-2">
         <div className="stat">
-          <div className="muted small">Completed</div>
+          <div className="muted small">Blocks Done</div>
           <div className="num">{completedCount}</div>
         </div>
         <div className="stat">
           <div className="muted small">Streak</div>
           <div className="num">{streak}</div>
         </div>
+      </div>
+
+      <div className="stat">
+        <div className="muted small">Full Days Complete</div>
+        <div className="num">{daysComplete}</div>
       </div>
 
       <section className="card stack">

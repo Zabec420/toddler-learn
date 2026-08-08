@@ -1,5 +1,9 @@
 import { useMemo, useState } from 'react'
-import { getFirstWeekForTrack, getWeeksForTrack } from '../data/curriculum'
+import {
+  getFirstWeekForTrack,
+  getWeeksForTrack,
+  isDayComplete,
+} from '../data/curriculum'
 import { useProgress } from '../store/ProgressContext'
 import { TRACKS, type TrackId } from '../types/curriculum'
 
@@ -41,7 +45,7 @@ export function LibraryPage() {
 
       <div className="stack">
         {weeks.map((week) => {
-          const doneDays = week.days.filter((d) => isDone(d.id)).length
+          const doneDays = week.days.filter((d) => isDayComplete(d, isDone)).length
           const active = state.currentWeekId === week.id
           return (
             <article key={week.id} className="card stack">

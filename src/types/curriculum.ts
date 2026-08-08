@@ -16,6 +16,8 @@ export type TrackId =
 
 export type AgeBand = '18-24' | '24-30' | '30-36' | '36-48'
 
+export type BlockKind = 'focus' | 'play' | 'routine' | 'micro'
+
 export interface ActivityStep {
   do: string
   say?: string
@@ -24,14 +26,29 @@ export interface ActivityStep {
   success?: string
 }
 
+export interface DayBlock {
+  id: string
+  title: string
+  /** When to fit this in the day, e.g. Morning Focus, Snack Time */
+  when: string
+  durationMin: number
+  kind: BlockKind
+  skills: Skill[]
+  goal: string
+  steps: ActivityStep[]
+}
+
 export interface DaySession {
   id: string
   dayIndex: number
   title: string
+  /** Total planned practice minutes across all blocks (~60) */
   durationMin: number
   skills: Skill[]
   goal: string
+  /** Focus-block steps (same as blocks[0].steps) for simple fallbacks */
   steps: ActivityStep[]
+  blocks: DayBlock[]
 }
 
 export interface Project {
@@ -73,6 +90,13 @@ export const SKILL_LABELS: Record<Skill, string> = {
   play: 'Play',
   listening: 'Listening',
   jointAttention: 'Joint Attention',
+}
+
+export const BLOCK_KIND_LABELS: Record<BlockKind, string> = {
+  focus: 'Focus',
+  play: 'Play Lab',
+  routine: 'Routine',
+  micro: 'Micro Moments',
 }
 
 export const TRACKS: TrackMeta[] = [

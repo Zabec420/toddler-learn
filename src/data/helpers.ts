@@ -32,6 +32,18 @@ export function day(
     skills,
     goal,
     steps,
+    blocks: [
+      {
+        id: `${weekId}-d${dayIndex}-b1`,
+        title,
+        when: 'Focus',
+        durationMin,
+        kind: 'focus',
+        skills,
+        goal,
+        steps,
+      },
+    ],
   }
 }
 

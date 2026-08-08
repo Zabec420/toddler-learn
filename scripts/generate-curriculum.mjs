@@ -102,6 +102,256 @@ function buildProjectSteps(project) {
   ]
 }
 
+function buildDayBlocks(day, theme, track, weekId, dayIndex) {
+  const skills = day.skills || theme.skills
+  const focusSteps = buildDaySteps(day, track)
+  const isFoundations = track === 'foundations'
+  const dayId = `${weekId}-d${dayIndex}`
+  const skillHint = skills[0] || 'play'
+
+  const playLab = {
+    title: `Play Lab: ${day.title}`,
+    when: 'Late Morning Play',
+    durationMin: 15,
+    kind: 'play',
+    goal: `Stretch "${day.title}" into longer playful turns with toys or movement.`,
+    steps: [
+      {
+        do: `Clear a small play space. Bring 2 to 3 motivating toys that fit "${day.title}". Sit face to face.`,
+        say: isFoundations ? 'Ready to play!' : 'Lets play!',
+        wait: 'Let him notice the toys for a few seconds before you start.',
+        celebrate: 'Warm smile when he looks or reaches.',
+        success: 'Interest is enough to begin.',
+      },
+      {
+        do: `Model the skill from "${day.title}" inside play. Do one clear turn, then freeze and wait for him.`,
+        say: day.say || (isFoundations ? 'Your turn!' : 'You try!'),
+        wait: 'Pause 5 to 10 seconds. Count slowly in your head.',
+        celebrate: day.celebrate || 'Big happy reaction to any try.',
+        success: day.success || 'Any look, reach, sound, or attempt counts.',
+      },
+      {
+        do: 'Add a fun twist: hide a toy, pause a song, or hold something slightly away so he must communicate to continue.',
+        say: isFoundations ? 'More?' : 'More? Help?',
+        wait: 'Wait with an expectant look before helping.',
+        celebrate: 'Give the payoff instantly when he tries.',
+        success: 'A lean, reach, clap, or sound is a win.',
+      },
+      {
+        do: 'Do 2 more short rounds, then clean up together while still happy.',
+        say: 'All done!',
+        wait: 'One last pause in case he initiates.',
+        celebrate: 'End with a cuddle or familiar clap game.',
+        success: 'Stop while he still wants more.',
+      },
+    ],
+  }
+
+  const snackRoutine = {
+    title: 'Snack Request Practice',
+    when: 'Snack or Meal',
+    durationMin: 10,
+    kind: 'routine',
+    goal: 'Use food motivation to practice requesting, waiting, and celebrating tries.',
+    steps: [
+      {
+        do: 'Offer a favorite snack in small pieces. Keep the container near you, not freely available.',
+        say: isFoundations ? 'Want some?' : 'Want more?',
+        wait: 'Hold still 5 to 10 seconds after showing the snack.',
+        celebrate: 'Happy voice as soon as he looks, reaches, or leans.',
+        success: 'Eye contact, reach, or open mouth toward snack counts.',
+      },
+      {
+        do: isFoundations
+          ? 'Model a reach or "more" gesture, then wait. Hand over one piece only after a communicative try.'
+          : 'Model the word once (more, please, or the snack name), then wait for any try before giving.',
+        say: isFoundations ? 'More!' : 'More!',
+        wait: 'Expectant face. Do not rush to fill the silence.',
+        celebrate: 'Give the piece immediately and smile.',
+        success: 'Approximation is enough. Never withhold to the point of upset.',
+      },
+      {
+        do: 'Repeat for several bites. Mix in a choice between two snacks if he is ready.',
+        say: isFoundations ? 'This one?' : 'Apple or cracker?',
+        wait: 'Wait for look or reach toward one option.',
+        celebrate: 'Name his choice cheerfully as you give it.',
+        success: 'Clear preference by look or reach.',
+      },
+      {
+        do: 'Finish with an all-done gesture when the snack is over.',
+        say: 'All done!',
+        wait: 'Pause once, then clean up.',
+        celebrate: 'Cheerful wrap-up.',
+        success: 'Routine practice without pressure.',
+      },
+    ],
+  }
+
+  const movementCopy = {
+    title: 'Movement Copy Break',
+    when: 'Afternoon Energy',
+    durationMin: 10,
+    kind: 'play',
+    goal: 'Burn energy while practicing imitation and shared attention.',
+    steps: [
+      {
+        do: 'Stand in a hallway or open room. Start with a clap or stomp he already likes.',
+        say: 'Copy me!',
+        wait: 'Pause after each move.',
+        celebrate: 'Mirror whatever he offers.',
+        success: 'Any body attempt counts.',
+      },
+      {
+        do: `Weave in today's idea from "${day.title}" using big body moves (reach high, point to a window, wave, freeze dance).`,
+        say: day.say || 'Go!',
+        wait: '5 to 10 seconds of stillness after your model.',
+        celebrate: 'Make it silly and joyful.',
+        success: 'Shared play is the goal.',
+      },
+      {
+        do: 'Take turns: you go, then wait; if he starts, copy him.',
+        say: 'Your turn!',
+        wait: 'Give him space to lead.',
+        celebrate: 'Follow his lead with energy.',
+        success: 'Him starting a move is a big win.',
+      },
+      {
+        do: 'Cool down with a slow rock, hug, or quiet book point.',
+        say: 'All done!',
+        wait: 'Soft landing.',
+        celebrate: 'Calm praise.',
+        success: 'You filled a rich practice block.',
+      },
+    ],
+  }
+
+  const careRoutine = {
+    title: 'Care Routine Talk',
+    when: 'Diaper, Dressing, or Bath',
+    durationMin: 8,
+    kind: 'routine',
+    goal: 'Bake communication practice into a daily care routine.',
+    steps: [
+      {
+        do: 'Before starting the routine, pause and make eye contact. Show the next item (wipe, shirt, cup).',
+        say: isFoundations ? 'Ready?' : 'Lets get ready.',
+        wait: '2 to 5 seconds of shared attention.',
+        celebrate: 'Smile when he looks.',
+        success: 'A glance toward you or the item counts.',
+      },
+      {
+        do: isFoundations
+          ? 'Narrate with one short word or gesture each step. Pause so he can reach, give, or look.'
+          : 'Use the same short phrase each time for this routine. Pause for him to fill in a sound or word try.',
+        say: isFoundations ? 'Up. Wipe. Done.' : 'Shirt on. All done.',
+        wait: 'Build in one clear wait mid-routine.',
+        celebrate: 'Respond to any participation.',
+        success: 'Helping, reaching, or watching with you counts.',
+      },
+      {
+        do: 'Offer a tiny choice (which wipe hand, which shirt) and honor his look or reach.',
+        say: 'This one?',
+        wait: 'Wait for a preference signal.',
+        celebrate: 'Give the chosen option right away.',
+        success: 'Choice by look or reach.',
+      },
+      {
+        do: 'End with wave, high five, or all-done hands.',
+        say: 'All done!',
+        wait: 'Brief pause.',
+        celebrate: 'Warm finish.',
+        success: 'Routine felt connected, not rushed.',
+      },
+    ],
+  }
+
+  const micros = {
+    title: 'Micro Moments Across The Day',
+    when: 'Anytime (spread out)',
+    durationMin: 5,
+    kind: 'micro',
+    goal: 'Sprinkle 5 quick 1-minute practice sparks so learning keeps going between bigger blocks.',
+    steps: [
+      {
+        do: `Micro 1: Replay one tiny piece of "${day.title}" during a transition (doorway, hallway, couch sit).`,
+        say: day.say || 'Ready?',
+        wait: 'One short pause.',
+        celebrate: 'Instant cheer.',
+        success: 'Even 20 seconds counts.',
+      },
+      {
+        do: 'Micro 2: When he wants something, wait 3 to 5 seconds before helping so he can reach, look, or sound.',
+        say: isFoundations ? 'Show me.' : 'Tell me.',
+        wait: 'Count to 5 silently.',
+        celebrate: 'Help immediately after any try.',
+        success: 'A communicative try before the help.',
+      },
+      {
+        do: 'Micro 3: Point to something interesting (truck, bird, light) and look back at him, then back at it.',
+        say: 'Look!',
+        wait: 'See if he glances with you.',
+        celebrate: 'Excited shared attention.',
+        success: 'Shared look is the win.',
+      },
+      {
+        do: `Micro 4: Do a 30-second clap or copy game tied to today's skill (${skillHint}).`,
+        say: 'Clap!',
+        wait: 'Pause for his turn.',
+        celebrate: 'Echo him.',
+        success: 'Quick joyful connection.',
+      },
+      {
+        do: 'Micro 5: At goodbye or bedtime, practice wave or all-done with a favorite person or stuffed animal.',
+        say: 'Bye!',
+        wait: 'Gentle wait.',
+        celebrate: 'Soft praise.',
+        success: 'Day closed with one more communicative moment.',
+      },
+    ],
+  }
+
+  const blockDefs = [
+    {
+      id: `${dayId}-b1`,
+      title: day.title,
+      when: 'Morning Focus',
+      durationMin: 12,
+      kind: 'focus',
+      skills,
+      goal: day.goal,
+      steps: focusSteps,
+    },
+    {
+      id: `${dayId}-b2`,
+      ...playLab,
+      skills,
+    },
+    {
+      id: `${dayId}-b3`,
+      ...snackRoutine,
+      skills: ['requesting', ...skills.filter((s) => s !== 'requesting')].slice(0, 3),
+    },
+    {
+      id: `${dayId}-b4`,
+      ...movementCopy,
+      skills,
+    },
+    {
+      id: `${dayId}-b5`,
+      ...careRoutine,
+      skills: ['listening', ...skills].slice(0, 3),
+    },
+    {
+      id: `${dayId}-b6`,
+      ...micros,
+      skills,
+    },
+  ]
+
+  for (const b of blockDefs) assertNoFancyDashes(b.id, b)
+  return blockDefs
+}
+
 function toWeek(theme, track, weekNumber, ageBand) {
   const id = `${track}-w${String(weekNumber).padStart(2, '0')}`
   assertNoFancyDashes(`${id} title`, theme.title)
@@ -109,14 +359,20 @@ function toWeek(theme, track, weekNumber, ageBand) {
 
   const days = theme.days.map((day, i) => {
     assertNoFancyDashes(`${id} day ${i + 1}`, day)
+    const dayIndex = i + 1
+    const skills = day.skills || theme.skills
+    const steps = buildDaySteps(day, track)
+    const blocks = buildDayBlocks(day, theme, track, id, dayIndex)
+    const durationMin = blocks.reduce((sum, b) => sum + b.durationMin, 0)
     return {
-      id: `${id}-d${i + 1}`,
-      dayIndex: i + 1,
+      id: `${id}-d${dayIndex}`,
+      dayIndex,
       title: day.title,
-      durationMin: day.durationMin || 5 + ((i + weekNumber) % 4),
-      skills: day.skills || theme.skills,
-      goal: day.goal,
-      steps: buildDaySteps(day, track),
+      durationMin,
+      skills,
+      goal: `${day.goal} Plan about ${durationMin} minutes across the day in short blocks (not one long sit).`,
+      steps,
+      blocks,
     }
   })
 
@@ -148,6 +404,7 @@ function toWeek(theme, track, weekNumber, ageBand) {
     projects,
   }
 }
+
 
 function emitModule(filename, exportName, weeks, trackComment) {
   assertNoFancyDashes(filename, trackComment)
@@ -5252,7 +5509,7 @@ emitModule(
   'Expanding track: 6 weeks (36-48 months)',
 )
 
-const index = `import type { WeekPlan, TrackId } from '../../types/curriculum'
+const index = `import type { WeekPlan, TrackId, DayBlock, DaySession } from '../../types/curriculum'
 import { foundationsWeeks } from './foundations'
 import { earlyWordsWeeks } from './earlyWords'
 import { buildingLanguageWeeks } from './buildingLanguage'
@@ -5281,6 +5538,18 @@ export function getDayById(dayId: string) {
   return undefined
 }
 
+export function getBlockById(blockId: string):
+  | { week: WeekPlan; day: DaySession; block: DayBlock }
+  | undefined {
+  for (const week of allWeeks) {
+    for (const day of week.days) {
+      const block = day.blocks?.find((b) => b.id === blockId)
+      if (block) return { week, day, block }
+    }
+  }
+  return undefined
+}
+
 export function getProjectById(projectId: string) {
   for (const week of allWeeks) {
     const found = week.projects.find((p) => p.id === projectId)
@@ -5301,7 +5570,39 @@ export function getNextWeek(currentWeekId: string): WeekPlan | undefined {
 export function getFirstWeekForTrack(track: TrackId): WeekPlan | undefined {
   return getWeeksForTrack(track)[0]
 }
+
+export function dayBlocksDone(
+  day: DaySession,
+  isDone: (id: string) => boolean,
+): { done: number; total: number; minutesDone: number; minutesTotal: number } {
+  const blocks = day.blocks ?? []
+  const total = blocks.length || 1
+  const done = blocks.length
+    ? blocks.filter((b) => isDone(b.id)).length
+    : isDone(day.id)
+      ? 1
+      : 0
+  const minutesTotal =
+    day.durationMin ||
+    blocks.reduce((s, b) => s + b.durationMin, 0) ||
+    0
+  const minutesDone = blocks.length
+    ? blocks.filter((b) => isDone(b.id)).reduce((s, b) => s + b.durationMin, 0)
+    : isDone(day.id)
+      ? minutesTotal
+      : 0
+  return { done, total, minutesDone, minutesTotal }
+}
+
+export function isDayComplete(
+  day: DaySession,
+  isDone: (id: string) => boolean,
+): boolean {
+  if (day.blocks?.length) return day.blocks.every((b) => isDone(b.id))
+  return isDone(day.id)
+}
 `
+
 
 fs.writeFileSync(path.join(outDir, 'index.ts'), index, 'utf8')
 

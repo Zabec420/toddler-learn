@@ -31,6 +31,7 @@ function AppRoutes() {
           <Route path="library" element={<LibraryPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="activity/:dayId" element={<ActivityPage />} />
+          <Route path="activity/:dayId/:blockId" element={<ActivityPage />} />
           <Route path="project/:projectId" element={<ProjectDetailPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

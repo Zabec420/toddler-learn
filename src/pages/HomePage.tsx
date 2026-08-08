@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import {
+  dayBlocksDone,
   getNextWeek,
   getWeekById,
+  isDayComplete,
 } from '../data/curriculum'
 import { useProgress } from '../store/ProgressContext'
 import { SKILL_LABELS } from '../types/curriculum'
@@ -10,12 +12,15 @@ export function HomePage() {
   const { state, streak, isDone } = useProgress()
   const week = getWeekById(state.currentWeekId)
   const completedDays =
-    week?.days.filter((d) => isDone(d.id)).length ?? 0
+    week?.days.filter((d) => isDayComplete(d, isDone)).length ?? 0
   const totalDays = week?.days.length ?? 0
-  const nextIncomplete = week?.days.find((d) => !isDone(d.id))
+  const nextIncomplete = week?.days.find((d) => !isDayComplete(d, isDone))
   const weekDone = totalDays > 0 && completedDays === totalDays
   const nextWeek = weekDone ? getNextWeek(state.currentWeekId) : undefined
   const pct = totalDays ? Math.round((completedDays / totalDays) * 100) : 0
+  const todayProgress = nextIncomplete
+    ? dayBlocksDone(nextIncomplete, isDone)
+    : null
 
   if (!week) {
     return (
@@ -50,19 +55,44 @@ export function HomePage() {
       {nextIncomplete ? (
         <section className="card stack">
           <div>
-            <div className="muted small">Today’s Session</div>
+            <div className="muted small">Today’s Hour Plan</div>
             <h2 className="h2">{nextIncomplete.title}</h2>
             <p className="muted small" style={{ margin: 0 }}>
-              ~{nextIncomplete.durationMin} min ·{' '}
+              ~{nextIncomplete.durationMin} min across the day ·{' '}
               {nextIncomplete.skills.map((s) => SKILL_LABELS[s]).join(' · ')}
             </p>
           </div>
           <p style={{ margin: 0 }}>{nextIncomplete.goal}</p>
+          {todayProgress && (
+            <>
+              <div className="progress-bar light">
+                <span
+                  style={{
+                    width: `${
+                      todayProgress.minutesTotal
+                        ? Math.round(
+                            (todayProgress.minutesDone /
+                              todayProgress.minutesTotal) *
+                              100,
+                          )
+                        : 0
+                    }%`,
+                  }}
+                />
+              </div>
+              <p className="muted small" style={{ margin: 0 }}>
+                {todayProgress.minutesDone} / {todayProgress.minutesTotal}{' '}
+                minutes · {todayProgress.done}/{todayProgress.total} blocks
+              </p>
+            </>
+          )}
           <Link
             to={`/activity/${nextIncomplete.id}`}
             className="btn btn-primary btn-block"
           >
-            Start Today
+            {todayProgress && todayProgress.done > 0
+              ? 'Continue Today'
+              : 'Start Today’s Hour'}
           </Link>
         </section>
       ) : (
@@ -73,13 +103,7 @@ export function HomePage() {
             week.
           </p>
           {nextWeek ? (
-            <Link
-              to="/week"
-              className="btn btn-primary btn-block"
-              onClick={() => {
-                /* navigation only; advance happens on Week page button */
-              }}
-            >
+            <Link to="/week" className="btn btn-primary btn-block">
               View This Week
             </Link>
           ) : (
@@ -104,8 +128,9 @@ export function HomePage() {
       </section>
 
       <div className="banner">
-        Keep sessions short and joyful. Celebrate every look, reach, clap, or
-        sound. Approximations count.
+        Spread practice through the day: morning focus, play lab, snack
+        requests, movement, care routines, and tiny micro moments. Short and
+        joyful beats long and forced.
       </div>
     </div>
   )

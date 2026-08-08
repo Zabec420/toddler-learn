@@ -1,4 +1,4 @@
-import type { WeekPlan, TrackId } from '../../types/curriculum'
+import type { WeekPlan, TrackId, DayBlock, DaySession } from '../../types/curriculum'
 import { foundationsWeeks } from './foundations'
 import { earlyWordsWeeks } from './earlyWords'
 import { buildingLanguageWeeks } from './buildingLanguage'
@@ -27,6 +27,18 @@ export function getDayById(dayId: string) {
   return undefined
 }
 
+export function getBlockById(blockId: string):
+  | { week: WeekPlan; day: DaySession; block: DayBlock }
+  | undefined {
+  for (const week of allWeeks) {
+    for (const day of week.days) {
+      const block = day.blocks?.find((b) => b.id === blockId)
+      if (block) return { week, day, block }
+    }
+  }
+  return undefined
+}
+
 export function getProjectById(projectId: string) {
   for (const week of allWeeks) {
     const found = week.projects.find((p) => p.id === projectId)
@@ -46,4 +58,35 @@ export function getNextWeek(currentWeekId: string): WeekPlan | undefined {
 
 export function getFirstWeekForTrack(track: TrackId): WeekPlan | undefined {
   return getWeeksForTrack(track)[0]
+}
+
+export function dayBlocksDone(
+  day: DaySession,
+  isDone: (id: string) => boolean,
+): { done: number; total: number; minutesDone: number; minutesTotal: number } {
+  const blocks = day.blocks ?? []
+  const total = blocks.length || 1
+  const done = blocks.length
+    ? blocks.filter((b) => isDone(b.id)).length
+    : isDone(day.id)
+      ? 1
+      : 0
+  const minutesTotal =
+    day.durationMin ||
+    blocks.reduce((s, b) => s + b.durationMin, 0) ||
+    0
+  const minutesDone = blocks.length
+    ? blocks.filter((b) => isDone(b.id)).reduce((s, b) => s + b.durationMin, 0)
+    : isDone(day.id)
+      ? minutesTotal
+      : 0
+  return { done, total, minutesDone, minutesTotal }
+}
+
+export function isDayComplete(
+  day: DaySession,
+  isDone: (id: string) => boolean,
+): boolean {
+  if (day.blocks?.length) return day.blocks.every((b) => isDone(b.id))
+  return isDone(day.id)
 }

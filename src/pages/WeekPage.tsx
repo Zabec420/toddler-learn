@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom'
-import { getNextWeek, getWeekById } from '../data/curriculum'
+import {
+  dayBlocksDone,
+  getNextWeek,
+  getWeekById,
+  isDayComplete,
+} from '../data/curriculum'
 import { useProgress } from '../store/ProgressContext'
 
 export function WeekPage() {
@@ -11,7 +16,7 @@ export function WeekPage() {
     return <div className="empty">Week not found.</div>
   }
 
-  const doneCount = week.days.filter((d) => isDone(d.id)).length
+  const doneCount = week.days.filter((d) => isDayComplete(d, isDone)).length
   const allDone = doneCount === week.days.length
 
   return (
@@ -44,7 +49,8 @@ export function WeekPage() {
 
       <div className="stack">
         {week.days.map((day) => {
-          const done = isDone(day.id)
+          const done = isDayComplete(day, isDone)
+          const progress = dayBlocksDone(day, isDone)
           return (
             <Link
               key={day.id}
@@ -57,10 +63,14 @@ export function WeekPage() {
                     Day {day.dayIndex}: {day.title}
                   </strong>
                 </div>
-                <div className="meta">~{day.durationMin} min</div>
+                <div className="meta">
+                  ~{day.durationMin} min · {progress.done}/{progress.total}{' '}
+                  blocks · {progress.minutesDone}/{progress.minutesTotal} min
+                  done
+                </div>
               </div>
               <span className={`chip${done ? ' ok' : ''}`}>
-                {done ? 'Done' : 'Start'}
+                {done ? 'Done' : 'Open'}
               </span>
             </Link>
           )
@@ -69,6 +79,9 @@ export function WeekPage() {
 
       <section className="stack">
         <h2 className="h2">This Week’s Projects</h2>
+        <p className="muted small" style={{ marginTop: 0 }}>
+          Extra experiments on top of your daily hour plan.
+        </p>
         {week.projects.map((project) => (
           <Link
             key={project.id}
