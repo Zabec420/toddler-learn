@@ -1,0 +1,7 @@
+{
+  "name": "toddler-learn",
+  "compatibility_date": "2024-09-23",
+  "pages": {
+    "build_output_dir": "dist"
+  }
+}

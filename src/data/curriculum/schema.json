@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ToddlerLearnWeekPlan",
+  "description": "Schema for weekly curriculum packs. Future AI generators should emit this shape.",
+  "type": "object",
+  "required": [
+    "id",
+    "track",
+    "weekNumber",
+    "title",
+    "theme",
+    "ageBand",
+    "summary",
+    "days",
+    "projects"
+  ],
+  "properties": {
+    "id": { "type": "string", "examples": ["foundations-w01"] },
+    "track": {
+      "type": "string",
+      "enum": ["foundations", "early-words", "building-language", "expanding"]
+    },
+    "weekNumber": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "theme": { "type": "string" },
+    "ageBand": {
+      "type": "string",
+      "enum": ["18-24", "24-30", "30-36", "36-48"]
+    },
+    "summary": { "type": "string" },
+    "days": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 7,
+      "items": { "$ref": "#/definitions/daySession" }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": { "$ref": "#/definitions/project" }
+    }
+  },
+  "definitions": {
+    "skill": {
+      "type": "string",
+      "enum": [
+        "imitation",
+        "gestures",
+        "requesting",
+        "sounds",
+        "words",
+        "play",
+        "listening",
+        "jointAttention"
+      ]
+    },
+    "step": {
+      "type": "object",
+      "required": ["do"],
+      "properties": {
+        "do": { "type": "string" },
+        "say": { "type": "string" },
+        "wait": { "type": "string" },
+        "celebrate": { "type": "string" },
+        "success": { "type": "string" }
+      }
+    },
+    "daySession": {
+      "type": "object",
+      "required": [
+        "id",
+        "dayIndex",
+        "title",
+        "durationMin",
+        "skills",
+        "goal",
+        "steps"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "dayIndex": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "title": { "type": "string" },
+        "durationMin": { "type": "integer", "minimum": 3, "maximum": 20 },
+        "skills": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/skill" }
+        },
+        "goal": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/step" }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "durationMin",
+        "skills",
+        "materials",
+        "why",
+        "steps"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "durationMin": { "type": "integer" },
+        "skills": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/skill" }
+        },
+        "materials": { "type": "array", "items": { "type": "string" } },
+        "why": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/step" }
+        }
+      }
+    }
+  }
+}
